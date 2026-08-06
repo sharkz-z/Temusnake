@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VTGQPHG48L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-VTGQPHG48L');
+</script>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake</title>
+    <style> 
+  body {
+      background-image: url("snake.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+      flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    background-color: rgb(232, 229, 229);
+    
+  }
+
+  #game-board {   
+  background-color: rgb(64, 63, 63);
+    width: 80vmin;
+    height: 80vmin;
+    display: grid;
+    grid-template-rows: repeat(21, 1fr);
+    grid-template-columns:repeat(21, 1fr);
+    
+  }
+
+  .snake {
+background-color: hsl(42, 92%, 5%);
+border: .25vmin solid rgb(120, 100%,50%);
+  }
+
+  .food {
+background-color: hsl(2, 100%, 50%);
+border: .25vmin solid rgb(255, 0, 0);
+  }
+  #score,
+#highScore {
+  font-size: 2rem;
+  font-family: Arial, sans-serif;
+  margin-bottom: 5px;
+  background-color: #aba9a9;
+}
+
+#sidebar {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+}
+
+#speedButton {
+    font-size: 20px;
+    padding: 10px;
+}
+
+#title {
+    position: absolute;
+    right: 175px;
+    top: 10%;
+    transform: translateY(-50%);
+    font-size: 80px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    color:green;
+    text-shadow: 3px 3px 5px gray;
+}
+#rateUs {
+    position: absolute;
+    right: 210px;
+    top: 125px;
+    font-size: 35px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    text-shadow: 3px 3px 5px gray;
+}
+
+#rating {
+    position: absolute;
+    right: 125px;
+    top: 260px;
+}
+
+#rating button {
+    font-size: 40px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+#ratingResult {
+    position: absolute;
+    right: 175px;
+    top: 350px;
+    font-size: 25px;
+    font-family: Arial, sans-serif;
+    color: lightblue;
+    text-shadow: 3px 3px 5px blue;
+}
+
+#playButton {
+    position: absolute;
+    left: 770px;
+    top: 400px;
+    font-size: 30px;
+    padding: 30px 60px;
+}
+
+#startScreen h1 {
+     position: absolute;
+    left: 600px;
+    top: 5px;
+    font-size: 200px;
+    color: green;
+    text-shadow: 3px 3px 5px gray;
+}
+
+    #sidebar {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+    </style> 
+    <script src="game.js" defer type="module"></script>
+</head>
+<body>
+<div id="title">Snake</div>
+<div id="rateUs">Rate Us?</div>
+<div id="rating">
+    <button>⭐</button>
+    <button>⭐</button>
+    <button>⭐</button>
+    <button>⭐</button>
+    <button>⭐</button>
+</div>
+
+<div id="ratingResult">You haven't rated yet</div>
+
+<script>
+const stars = document.querySelectorAll("#rating button")
+
+stars.forEach((star, index) => {
+    star.addEventListener("click", () => {
+        alert(`You rated ${index + 1} stars!`)
+    })
+})
+</script>
+<div id="startScreen">
+    <h1>Snake</h1>
+    <button id="playButton">Play</button>
+</div>
+
+
+<div id="gameContainer" style="display:none;">
+
+    <div id="sidebar">
+        <button id="speedButton">Increase Speed</button>
+        <button id="slowButton">Decrease Speed</button>
+        <button id="growthButton">Increase Growth</button>
+        <button id="decreaseGrowthButton">Decrease Growth</button>
+
+        <div id="growthDisplay">Growth: 1</div>
+        <div id="speedDisplay">Speed: 10</div>
+    </div>
+
+
+    <div id="score">Score: 0</div>
+    <div id="highScore">High Score: 0</div>
+
+
+    <div id="game-board"></div>
+
+</div>
+</body>
+</html>
